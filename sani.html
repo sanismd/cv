@@ -1,0 +1,522 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Muhammad Fahrullah Sani | Portofolio &amp; CV</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            navy: {
+              950: '#07182d',
+              900: '#0b2545',
+              800: '#13315c',
+              700: '#134074',
+            },
+            gold: {
+              300: '#fcd34d',
+              400: '#fbbf24',
+              500: '#f59e0b',
+            }
+          },
+          keyframes: {
+            fadeUp: {
+              '0%': { opacity: '0', transform: 'translateY(16px)' },
+              '100%': { opacity: '1', transform: 'translateY(0)' },
+            }
+          },
+          animation: {
+            fadeUp: 'fadeUp 0.6s cubic-bezier(0.16, 1, 0.3, 1) forwards',
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    html, body {
+      max-width: 100%;
+      overflow-x: hidden;
+    }
+    .reveal-on-scroll {
+      opacity: 0;
+      transform: translateY(16px);
+      transition: opacity 0.6s cubic-bezier(0.16, 1, 0.3, 1), transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .reveal-on-scroll.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-800 font-sans antialiased selection:bg-gold-400 selection:text-navy-900">
+
+  <!-- Scroll Progress Bar -->
+  <div id="scroll-progress" class="fixed top-0 left-0 h-1 bg-gold-400 z-[60] transition-all duration-75" style="width: 0%;"></div>
+
+  <!-- Navbar -->
+  <nav class="sticky top-0 z-50 bg-navy-950/95 backdrop-blur-md border-b border-navy-800 text-white">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-3 flex items-center justify-between gap-2">
+      <a href="#" class="font-extrabold text-base sm:text-xl tracking-wide text-white truncate">
+        <span>FAHRULLAH</span><span class="text-gold-400">.SANI</span>
+      </a>
+
+      <!-- Desktop Nav -->
+      <div class="hidden md:flex items-center space-x-1 lg:space-x-2 text-sm font-medium text-slate-200 shrink-0">
+        <a href="#profil" class="nav-link px-3 py-2 rounded-lg hover:text-gold-400 hover:bg-navy-800/60 transition">Profil</a>
+        <a href="#pengalaman" class="nav-link px-3 py-2 rounded-lg hover:text-gold-400 hover:bg-navy-800/60 transition">Pengalaman</a>
+        <a href="#pendidikan" class="nav-link px-3 py-2 rounded-lg hover:text-gold-400 hover:bg-navy-800/60 transition">Pendidikan</a>
+        <a href="#keahlian" class="nav-link px-3 py-2 rounded-lg hover:text-gold-400 hover:bg-navy-800/60 transition">Keahlian</a>
+        <a href="#proyek" class="nav-link px-3 py-2 rounded-lg hover:text-gold-400 hover:bg-navy-800/60 transition">Proyek</a>
+        <a href="mailto:fahrulsanismd@gmail.com" class="ml-2 px-4 py-2 rounded-lg bg-gold-500 text-navy-950 font-bold hover:bg-gold-400 active:scale-[0.98] transition shadow-sm">
+          Email Saya
+        </a>
+      </div>
+
+      <!-- Mobile Menu Button -->
+      <button id="menu-btn" type="button" class="md:hidden p-2 rounded-lg text-slate-200 hover:text-white hover:bg-navy-800 focus:outline-none focus:ring-2 focus:ring-gold-400 shrink-0" aria-label="Buka atau tutup menu navigasi" aria-expanded="false">
+        <svg id="menu-icon-open" class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
+        </svg>
+        <svg id="menu-icon-close" class="w-6 h-6 hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+        </svg>
+      </button>
+    </div>
+
+    <!-- Mobile Menu -->
+    <div id="mobile-menu" class="hidden md:hidden bg-navy-900 border-t border-navy-800 px-4 pt-2 pb-5 space-y-1 text-sm">
+      <a href="#profil" class="mobile-nav-link block px-3 py-2.5 rounded-lg text-slate-200 hover:text-gold-400 hover:bg-navy-800">Profil</a>
+      <a href="#pengalaman" class="mobile-nav-link block px-3 py-2.5 rounded-lg text-slate-200 hover:text-gold-400 hover:bg-navy-800">Pengalaman</a>
+      <a href="#pendidikan" class="mobile-nav-link block px-3 py-2.5 rounded-lg text-slate-200 hover:text-gold-400 hover:bg-navy-800">Pendidikan</a>
+      <a href="#keahlian" class="mobile-nav-link block px-3 py-2.5 rounded-lg text-slate-200 hover:text-gold-400 hover:bg-navy-800">Keahlian</a>
+      <a href="#proyek" class="mobile-nav-link block px-3 py-2.5 rounded-lg text-slate-200 hover:text-gold-400 hover:bg-navy-800">Proyek</a>
+      <div class="pt-2 flex flex-col gap-2">
+        <a href="mailto:fahrulsanismd@gmail.com" class="w-full text-center px-4 py-2.5 rounded-lg bg-gold-500 text-navy-950 font-bold hover:bg-gold-400 transition">
+          Kirim Email
+        </a>
+        <a href="#kontak" class="mobile-nav-link w-full text-center px-4 py-2.5 rounded-lg bg-navy-800 text-white font-semibold border border-navy-700 hover:bg-navy-700 transition">
+          Detail Kontak
+        </a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Hero Section -->
+  <header class="relative overflow-hidden bg-gradient-to-br from-navy-950 via-navy-900 to-navy-800 text-white py-12 sm:py-20 lg:py-24 border-b-4 border-gold-500">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
+        <div class="lg:col-span-8 animate-fadeUp min-w-0">
+          <div class="inline-flex items-center gap-2 px-3 py-1.5 mb-4 text-[11px] sm:text-xs font-semibold tracking-wider uppercase rounded-full bg-navy-800/90 text-gold-400 border border-gold-400/30 max-w-full">
+            <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse shrink-0"></span>
+            <span class="truncate">Fresh Graduate &bull; Siap Kerja Full-Time</span>
+          </div>
+
+          <h1 class="text-2xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight leading-[1.15] mb-3 sm:mb-4 break-words">
+            MUHAMMAD FAHRULLAH SANI
+          </h1>
+
+          <p class="text-sm sm:text-lg lg:text-xl text-slate-300 mb-5 sm:mb-6">
+            S1 Sistem Informasi &bull; Samarinda, Kalimantan Timur
+          </p>
+
+          <div class="flex flex-wrap gap-1.5 sm:gap-2 text-xs sm:text-sm font-bold text-gold-300 mb-7 sm:mb-8">
+            <span class="bg-navy-800/90 px-2.5 sm:px-3 py-1.5 rounded-md border border-navy-700">IPK 3.79</span>
+            <span class="bg-navy-800/90 px-2.5 sm:px-3 py-1.5 rounded-md border border-navy-700">Python</span>
+            <span class="bg-navy-800/90 px-2.5 sm:px-3 py-1.5 rounded-md border border-navy-700">PHP</span>
+            <span class="bg-navy-800/90 px-2.5 sm:px-3 py-1.5 rounded-md border border-navy-700">Laravel</span>
+            <span class="bg-navy-800/90 px-2.5 sm:px-3 py-1.5 rounded-md border border-navy-700">Asisten Mentor IKN</span>
+          </div>
+
+          <div class="flex flex-col sm:flex-row gap-3">
+            <a href="mailto:fahrulsanismd@gmail.com?subject=Peluang%20Kerja%20%2F%20Kolaborasi%20-%20Muhammad%20Fahrullah%20Sani" class="w-full sm:w-auto text-center px-5 py-3.5 rounded-lg bg-gold-500 text-navy-950 font-bold text-sm hover:bg-gold-400 active:scale-[0.99] transition shadow-md break-all sm:break-normal">
+              Kirim Email
+            </a>
+            <a href="https://wa.me/6285175200105" target="_blank" rel="noopener" class="w-full sm:w-auto text-center px-5 py-3.5 rounded-lg bg-navy-800/90 text-white font-semibold text-sm border border-slate-600 hover:bg-navy-700 hover:border-gold-400/50 transition">
+              Hubungi via WhatsApp
+            </a>
+          </div>
+        </div>
+
+        <!-- Quick Highlight Card -->
+        <div class="lg:col-span-4 animate-fadeUp min-w-0">
+          <div class="bg-navy-950/80 backdrop-blur border border-navy-700/80 rounded-2xl p-4 sm:p-6 shadow-xl space-y-4">
+            <div class="flex items-center justify-between gap-2 border-b border-navy-800 pb-3">
+              <span class="text-xs font-bold uppercase tracking-wider text-gold-400">Ringkasan Kandidat</span>
+              <span class="text-xs text-slate-400">Samarinda</span>
+            </div>
+            <div class="grid grid-cols-2 gap-3 text-center">
+              <div class="bg-navy-900/90 p-3 rounded-xl border border-navy-800">
+                <div class="text-xl sm:text-2xl font-extrabold text-gold-400">3.79</div>
+                <div class="text-[11px] sm:text-xs text-slate-300 mt-0.5">IPK / 4.00</div>
+              </div>
+              <div class="bg-navy-900/90 p-3 rounded-xl border border-navy-800">
+                <div class="text-xl sm:text-2xl font-extrabold text-white">50+</div>
+                <div class="text-[11px] sm:text-xs text-slate-300 mt-0.5">Peserta Didampingi</div>
+              </div>
+            </div>
+            <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">
+              Terbuka untuk posisi <strong class="text-white">Staff IT</strong>, <strong class="text-white">IT Support</strong>, <strong class="text-white">Staff Administrasi</strong>, maupun <strong class="text-white">Staff Operasional</strong>.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-16 space-y-12 sm:space-y-20">
+
+    <!-- Profil Singkat -->
+    <section id="profil" class="scroll-mt-20 reveal-on-scroll">
+      <h2 class="text-base sm:text-xl font-extrabold text-navy-900 uppercase tracking-wider border-b-2 border-navy-900 pb-2 mb-5">
+        Profil Singkat
+      </h2>
+      <div class="bg-white p-5 sm:p-8 rounded-2xl border border-slate-200 shadow-sm">
+        <p class="text-slate-700 leading-relaxed text-sm sm:text-lg">
+          Lulusan S1 Sistem Informasi Universitas Mulawarman, IPK 3.79. Berpengalaman sebagai Asisten Mentor Coding Mum &amp; Coding Difabel Batch 1, Otorita IKN. Siap full-time di Samarinda sebagai <span class="font-semibold text-navy-900">Staff IT</span>, <span class="font-semibold text-navy-900">IT Support</span>, <span class="font-semibold text-navy-900">Staff Administrasi</span>, atau <span class="font-semibold text-navy-900">Staff Operasional</span>.
+        </p>
+      </div>
+    </section>
+
+    <!-- Pengalaman -->
+    <section id="pengalaman" class="scroll-mt-20 reveal-on-scroll">
+      <h2 class="text-base sm:text-xl font-extrabold text-navy-900 uppercase tracking-wider border-b-2 border-navy-900 pb-2 mb-5">
+        Pengalaman
+      </h2>
+      <div class="bg-white p-5 sm:p-8 rounded-2xl border border-slate-200 shadow-sm">
+        <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-2.5 mb-2">
+          <h3 class="text-base sm:text-xl font-bold text-navy-900 leading-snug">
+            Asisten Mentor - Coding Mum &amp; Coding Difabel Batch 1, Otorita IKN
+          </h3>
+          <span class="inline-block text-[11px] sm:text-xs font-bold uppercase tracking-wider px-3 py-1 rounded-full bg-amber-100 text-amber-900 w-fit max-w-full">
+            2023 &bull; 12 Pertemuan &bull; 50 Peserta
+          </span>
+        </div>
+        <p class="text-xs sm:text-sm font-medium text-slate-500 mb-4 sm:mb-5">
+          Desa Bukit Raya, Sepaku, Penajam Paser Utara
+        </p>
+        <ul class="space-y-3 text-slate-700 text-sm sm:text-base">
+          <li class="flex items-start gap-2.5 sm:gap-3">
+            <span class="text-gold-500 font-bold mt-0.5 shrink-0">&#9670;</span>
+            <span>Mendampingi 50 peserta ibu-ibu dan penyandang disabilitas dalam literasi digital, dasar coding, foto produk, dan pembuatan website.</span>
+          </li>
+          <li class="flex items-start gap-2.5 sm:gap-3">
+            <span class="text-gold-500 font-bold mt-0.5 shrink-0">&#9670;</span>
+            <span>Membantu peserta mengoperasikan laptop, troubleshooting, dan menjawab pertanyaan saat mentor utama menjelaskan materi.</span>
+          </li>
+          <li class="flex items-start gap-2.5 sm:gap-3">
+            <span class="text-gold-500 font-bold mt-0.5 shrink-0">&#9670;</span>
+            <span>Melatih literasi digital dan digital marketing untuk penjualan online dengan sabar dan jelas.</span>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- Pendidikan -->
+    <section id="pendidikan" class="scroll-mt-20 reveal-on-scroll">
+      <h2 class="text-base sm:text-xl font-extrabold text-navy-900 uppercase tracking-wider border-b-2 border-navy-900 pb-2 mb-5">
+        Pendidikan
+      </h2>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-6">
+        <div class="bg-white p-5 sm:p-7 rounded-2xl border border-slate-200 shadow-sm">
+          <span class="text-xs font-bold uppercase tracking-wider text-gold-500">Gelar Sarjana</span>
+          <h3 class="text-base sm:text-xl font-bold text-navy-900 mt-1.5">
+            S1 Sistem Informasi - Universitas Mulawarman
+          </h3>
+          <p class="text-slate-600 text-xs sm:text-base mt-2.5">
+            Samarinda | <span class="font-bold text-navy-900">IPK 3.79 / 4.00</span>
+          </p>
+        </div>
+        <div class="bg-white p-5 sm:p-7 rounded-2xl border border-slate-200 shadow-sm">
+          <span class="text-xs font-bold uppercase tracking-wider text-gold-500">Tugas Akhir / Skripsi</span>
+          <h3 class="text-sm sm:text-lg font-bold text-navy-900 mt-1.5 leading-snug">
+            Analisis Sentimen Wacana Masa Jabatan Kepala Desa 9 Tahun Menggunakan Metode Naive Bayes Classifier
+          </h3>
+          <p class="text-slate-600 text-xs sm:text-sm mt-2.5">
+            Preprocessing teks, klasifikasi, evaluasi model, dan penyajian laporan berbasis data.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Keahlian Teknis -->
+    <section id="keahlian" class="scroll-mt-20 reveal-on-scroll">
+      <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 border-b-2 border-navy-900 pb-3 mb-5">
+        <h2 class="text-base sm:text-xl font-extrabold text-navy-900 uppercase tracking-wider">
+          Keahlian Teknis
+        </h2>
+        <div id="skill-filters" class="flex flex-wrap gap-1.5" role="group" aria-label="Filter keahlian">
+          <button type="button" data-filter="all" class="skill-filter-btn px-3 py-1 rounded-full text-xs font-bold bg-navy-900 text-gold-400 transition">Semua</button>
+          <button type="button" data-filter="dev" class="skill-filter-btn px-3 py-1 rounded-full text-xs font-bold bg-slate-200 text-slate-700 hover:bg-slate-300 transition">Programming &amp; Web</button>
+          <button type="button" data-filter="data" class="skill-filter-btn px-3 py-1 rounded-full text-xs font-bold bg-slate-200 text-slate-700 hover:bg-slate-300 transition">Data &amp; Office</button>
+          <button type="button" data-filter="it" class="skill-filter-btn px-3 py-1 rounded-full text-xs font-bold bg-slate-200 text-slate-700 hover:bg-slate-300 transition">IT &amp; Support</button>
+        </div>
+      </div>
+
+      <div class="bg-white p-5 sm:p-8 rounded-2xl border border-slate-200 shadow-sm">
+        <div id="skills-list" class="flex flex-wrap gap-2 sm:gap-3">
+          <span data-category="dev" class="skill-badge px-3.5 py-1.5 sm:px-4 sm:py-2 rounded-full bg-slate-100 text-navy-900 font-bold text-xs sm:text-sm border border-slate-300">Python</span>
+          <span data-category="dev" class="skill-badge px-3.5 py-1.5 sm:px-4 sm:py-2 rounded-full bg-slate-100 text-navy-900 font-bold text-xs sm:text-sm border border-slate-300">PHP</span>
+          <span data-category="dev" class="skill-badge px-3.5 py-1.5 sm:px-4 sm:py-2 rounded-full bg-slate-100 text-navy-900 font-bold text-xs sm:text-sm border border-slate-300">Laravel</span>
+          <span data-category="data" class="skill-badge px-3.5 py-1.5 sm:px-4 sm:py-2 rounded-full bg-slate-100 text-navy-900 font-bold text-xs sm:text-sm border border-slate-300">Database</span>
+          <span data-category="data" class="skill-badge px-3.5 py-1.5 sm:px-4 sm:py-2 rounded-full bg-slate-100 text-navy-900 font-bold text-xs sm:text-sm border border-slate-300">MySQL</span>
+          <span data-category="dev" class="skill-badge px-3.5 py-1.5 sm:px-4 sm:py-2 rounded-full bg-slate-100 text-navy-900 font-bold text-xs sm:text-sm border border-slate-300">C++</span>
+          <span data-category="dev" class="skill-badge px-3.5 py-1.5 sm:px-4 sm:py-2 rounded-full bg-slate-100 text-navy-900 font-bold text-xs sm:text-sm border border-slate-300">C#</span>
+          <span data-category="dev" class="skill-badge px-3.5 py-1.5 sm:px-4 sm:py-2 rounded-full bg-slate-100 text-navy-900 font-bold text-xs sm:text-sm border border-slate-300">HTML</span>
+          <span data-category="dev" class="skill-badge px-3.5 py-1.5 sm:px-4 sm:py-2 rounded-full bg-slate-100 text-navy-900 font-bold text-xs sm:text-sm border border-slate-300">CSS</span>
+          <span data-category="it" class="skill-badge px-3.5 py-1.5 sm:px-4 sm:py-2 rounded-full bg-slate-100 text-navy-900 font-bold text-xs sm:text-sm border border-slate-300">IT Support</span>
+          <span data-category="it" class="skill-badge px-3.5 py-1.5 sm:px-4 sm:py-2 rounded-full bg-slate-100 text-navy-900 font-bold text-xs sm:text-sm border border-slate-300">Troubleshooting</span>
+          <span data-category="data" class="skill-badge px-3.5 py-1.5 sm:px-4 sm:py-2 rounded-full bg-slate-100 text-navy-900 font-bold text-xs sm:text-sm border border-slate-300">Microsoft Excel</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Proyek Akademik -->
+    <section id="proyek" class="scroll-mt-20 reveal-on-scroll">
+      <h2 class="text-base sm:text-xl font-extrabold text-navy-900 uppercase tracking-wider border-b-2 border-navy-900 pb-2 mb-5">
+        Proyek Akademik
+      </h2>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-6">
+        <article class="bg-white p-5 sm:p-7 rounded-2xl border border-slate-200 shadow-sm">
+          <div class="mb-3">
+            <span class="px-3 py-1 text-xs font-bold rounded-md bg-navy-900 text-gold-400">Python</span>
+          </div>
+          <h3 class="text-base sm:text-lg font-bold text-navy-900 mb-2">
+            Aplikasi Analisis Sentimen Teks - Python
+          </h3>
+          <p class="text-slate-600 text-xs sm:text-base leading-relaxed">
+            Membangun aplikasi analisis sentimen, preprocessing data, klasifikasi teks, dan visualisasi hasil.
+          </p>
+        </article>
+        <article class="bg-white p-5 sm:p-7 rounded-2xl border border-slate-200 shadow-sm">
+          <div class="mb-3">
+            <span class="px-3 py-1 text-xs font-bold rounded-md bg-navy-900 text-gold-400">PHP &amp; Laravel</span>
+          </div>
+          <h3 class="text-base sm:text-lg font-bold text-navy-900 mb-2">
+            Aplikasi Web - PHP &amp; Laravel
+          </h3>
+          <p class="text-slate-600 text-xs sm:text-base leading-relaxed">
+            Membangun aplikasi web CRUD, autentikasi, dan manajemen data menggunakan Laravel dan MySQL.
+          </p>
+        </article>
+      </div>
+    </section>
+
+    <!-- Kontak & Form Responsif Mobile -->
+    <section id="kontak" class="scroll-mt-20 reveal-on-scroll">
+      <h2 class="text-base sm:text-xl font-extrabold text-navy-900 uppercase tracking-wider border-b-2 border-navy-900 pb-2 mb-5">
+        Kontak
+      </h2>
+
+      <div class="bg-navy-900 text-white p-4 sm:p-8 lg:p-10 rounded-2xl shadow-lg min-w-0">
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-5 pb-6 sm:pb-8 border-b border-navy-800">
+          <div class="min-w-0">
+            <p class="text-xs uppercase tracking-wider text-gold-400 font-bold mb-1">Domisili</p>
+            <p class="font-semibold text-sm sm:text-base">Samarinda, Kalimantan Timur</p>
+          </div>
+
+          <div class="min-w-0">
+            <p class="text-xs uppercase tracking-wider text-gold-400 font-bold mb-1">WhatsApp</p>
+            <a href="https://wa.me/6285175200105" target="_blank" rel="noopener" class="font-semibold text-sm sm:text-base hover:text-gold-400 transition">
+              0851-7520-0105
+            </a>
+          </div>
+
+          <div class="min-w-0">
+            <p class="text-xs uppercase tracking-wider text-gold-400 font-bold mb-1">Email Langsung</p>
+            <div class="flex flex-col xs:flex-row sm:flex-wrap items-start sm:items-center gap-2">
+              <a href="mailto:fahrulsanismd@gmail.com" class="font-semibold text-sm sm:text-base text-gold-300 hover:text-gold-400 underline underline-offset-4 transition break-all">
+                fahrulsanismd@gmail.com
+              </a>
+              <button id="copy-email-btn" type="button" class="px-3 py-1 text-xs font-bold rounded bg-navy-800 hover:bg-navy-700 text-slate-200 border border-navy-700 transition shrink-0">
+                Salin
+              </button>
+            </div>
+            <p id="copy-status" class="text-xs text-emerald-400 mt-1 hidden">Alamat email berhasil disalin!</p>
+          </div>
+        </div>
+
+        <!-- Form Kirim Cepat (Anti-Hancur di Mobile) -->
+        <form id="direct-email-form" class="mt-6 sm:mt-8 space-y-4 w-full min-w-0">
+          <div class="space-y-1">
+            <h3 class="text-sm sm:text-lg font-bold text-white leading-snug break-words">
+              Kirim Pesan ke <span class="text-gold-400 break-all">fahrulsanismd@gmail.com</span>
+            </h3>
+            <p class="text-xs text-slate-400">
+              Isi form lalu klik tombol kirim untuk membuka draft email otomatis.
+            </p>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5 sm:gap-4 w-full">
+            <div class="min-w-0 w-full">
+              <label for="sender-name" class="block text-xs font-semibold uppercase tracking-wider text-slate-300 mb-1.5">Nama Anda</label>
+              <input id="sender-name" type="text" required placeholder="Contoh: Sani" class="w-full min-w-0 px-3.5 py-2.5 rounded-lg bg-navy-950/90 border border-navy-700 text-white placeholder-slate-500 text-sm focus:outline-none focus:border-gold-400 transition">
+            </div>
+            <div class="min-w-0 w-full">
+              <label for="email-subject" class="block text-xs font-semibold uppercase tracking-wider text-slate-300 mb-1.5">Subjek</label>
+              <input id="email-subject" type="text" required placeholder="Contoh: Lowongan Staff IT" class="w-full min-w-0 px-3.5 py-2.5 rounded-lg bg-navy-950/90 border border-navy-700 text-white placeholder-slate-500 text-sm focus:outline-none focus:border-gold-400 transition">
+            </div>
+          </div>
+
+          <div class="min-w-0 w-full">
+            <label for="email-body" class="block text-xs font-semibold uppercase tracking-wider text-slate-300 mb-1.5">Pesan</label>
+            <textarea id="email-body" rows="4" required placeholder="Tulis pesan Anda di sini..." class="w-full min-w-0 px-3.5 py-2.5 rounded-lg bg-navy-950/90 border border-navy-700 text-white placeholder-slate-500 text-sm focus:outline-none focus:border-gold-400 transition resize-y"></textarea>
+          </div>
+
+          <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5 sm:gap-3 pt-1 w-full">
+            <button type="submit" class="w-full sm:w-auto px-5 py-3 rounded-lg bg-gold-500 text-navy-950 font-bold text-xs sm:text-sm hover:bg-gold-400 active:scale-[0.99] transition cursor-pointer text-center leading-snug">
+              Kirim
+            </button>
+          </div>
+        </form>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="bg-navy-950 text-slate-400 py-5 px-4 text-center text-xs sm:text-sm border-t border-navy-800">
+    <p>&copy; <span id="year">2026</span> Muhammad Fahrullah Sani &bull; Samarinda, Kalimantan Timur</p>
+  </footer>
+
+  <!-- Tombol Scroll to Top -->
+  <button id="scroll-top-btn" type="button" aria-label="Kembali ke atas" class="fixed bottom-4 right-4 z-40 p-3 rounded-full bg-gold-500 text-navy-950 shadow-lg hover:bg-gold-400 transition opacity-0 pointer-events-none">
+    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 15l7-7 7 7"></path>
+    </svg>
+  </button>
+
+  <script>
+    const TARGET_EMAIL = 'fahrulsanismd@gmail.com';
+
+    // Mobile Menu Toggle
+    const menuBtn = document.getElementById('menu-btn');
+    const mobileMenu = document.getElementById('mobile-menu');
+    const iconOpen = document.getElementById('menu-icon-open');
+    const iconClose = document.getElementById('menu-icon-close');
+
+    function setMobileMenu(open) {
+      mobileMenu.classList.toggle('hidden', !open);
+      iconOpen.classList.toggle('hidden', open);
+      iconClose.classList.toggle('hidden', !open);
+      menuBtn.setAttribute('aria-expanded', String(open));
+    }
+
+    menuBtn.addEventListener('click', () => {
+      const isCurrentlyHidden = mobileMenu.classList.contains('hidden');
+      setMobileMenu(isCurrentlyHidden);
+    });
+
+    document.querySelectorAll('.mobile-nav-link').forEach((link) => {
+      link.addEventListener('click', () => setMobileMenu(false));
+    });
+
+    // Scroll Progress Bar, Active Nav & Scroll-to-Top Button
+    const progressBar = document.getElementById('scroll-progress');
+    const scrollTopBtn = document.getElementById('scroll-top-btn');
+    const sections = document.querySelectorAll('main section[id]');
+    const navLinks = document.querySelectorAll('.nav-link');
+
+    window.addEventListener('scroll', () => {
+      const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+      const scrolled = docHeight > 0 ? (window.scrollY / docHeight) * 100 : 0;
+      progressBar.style.width = `${Math.min(100, Math.max(0, scrolled))}%`;
+
+      if (window.scrollY > 360) {
+        scrollTopBtn.classList.remove('opacity-0', 'pointer-events-none');
+      } else {
+        scrollTopBtn.classList.add('opacity-0', 'pointer-events-none');
+      }
+
+      let currentId = '';
+      sections.forEach((sec) => {
+        const top = sec.offsetTop - 130;
+        if (window.scrollY >= top) {
+          currentId = sec.getAttribute('id');
+        }
+      });
+
+      navLinks.forEach((link) => {
+        const href = link.getAttribute('href').replace('#', '');
+        if (href === currentId) {
+          link.classList.add('text-gold-400', 'bg-navy-800/70');
+        } else {
+          link.classList.remove('text-gold-400', 'bg-navy-800/70');
+        }
+      });
+    }, { passive: true });
+
+    scrollTopBtn.addEventListener('click', () => {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+
+    // Reveal on Scroll Animation
+    const revealItems = document.querySelectorAll('.reveal-on-scroll');
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('is-visible');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.1 });
+
+    revealItems.forEach((el) => observer.observe(el));
+
+    // Filter Keahlian Dinamis
+    const filterBtns = document.querySelectorAll('.skill-filter-btn');
+    const skillBadges = document.querySelectorAll('.skill-badge');
+
+    filterBtns.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const filter = btn.dataset.filter;
+
+        filterBtns.forEach((b) => {
+          b.classList.remove('bg-navy-900', 'text-gold-400');
+          b.classList.add('bg-slate-200', 'text-slate-700');
+        });
+        btn.classList.remove('bg-slate-200', 'text-slate-700');
+        btn.classList.add('bg-navy-900', 'text-gold-400');
+
+        skillBadges.forEach((badge) => {
+          const match = filter === 'all' || badge.dataset.category === filter;
+          badge.classList.toggle('hidden', !match);
+        });
+      });
+    });
+
+    // Salin Email
+    const copyBtn = document.getElementById('copy-email-btn');
+    const copyStatus = document.getElementById('copy-status');
+
+    copyBtn.addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(TARGET_EMAIL);
+        copyStatus.textContent = `Tersalin: ${TARGET_EMAIL}`;
+        copyStatus.classList.remove('hidden');
+        setTimeout(() => copyStatus.classList.add('hidden'), 2500);
+      } catch {
+        copyStatus.textContent = `Email: ${TARGET_EMAIL}`;
+        copyStatus.classList.remove('hidden');
+      }
+    });
+
+    // Form Kirim Email ke fahrulsanismd@gmail.com
+    const emailForm = document.getElementById('direct-email-form');
+    emailForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const name = document.getElementById('sender-name').value.trim();
+      const subject = document.getElementById('email-subject').value.trim();
+      const body = document.getElementById('email-body').value.trim();
+
+      const fullBody = `Halo Muhammad Fahrullah Sani,\n\n${body}\n\nSalam,\n${name}`;
+      const mailtoUrl = `mailto:${TARGET_EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(fullBody)}`;
+      window.location.href = mailtoUrl;
+    });
+
+    // Tahun Otomatis
+    document.getElementById('year').textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
